@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ZaicevDima
 228
 
@@ -6,3 +7,6 @@ ZaicevDima
 220
 
 илья
+=======
+start
+>>>>>>> feature/#15
