@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Work List</title>
+</head>
+<body>
+    <h2>Список задач</h2>
+
+    <input type="text" id="taskinput" placeholder="Введите задачу">
+    <button onclick="addTask()">Добавить</button>
+
+    <oi id="taskList"></oi>
+
+    <input type="number" id="taskNumber" placeholder="Номер задачи" min="1">
+    <button onclick="deleteTask()">Удалить</button>
+
+    <script>
+        function addTask(){
+            const input = document.getElementById("taskinput");
+            const list = document.getElementById("taskList");
+
+            if(input.value.trim() === ""){
+                return
+            }
+            const li =  document.createElement("li");
+            li.textContent = input.value = "";
+        }
+        function deleteTask(){
+            const list = document.getElementById("taskList");
+            const number = Number(document.getElementById("taskNumber")).value;
+
+            if(Number.isInteger(number) && number>=1 && number<=list.children.length){
+                list.children[number-1].remove();
+            }
+            else{
+                alert("Задачи с таким номером нету")
+            }
+        }
+    </script>
+</body>
+</html>
