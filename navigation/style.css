@@ -1,0 +1,48 @@
+/* Сброс стилей */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Фон страницы для наглядности */
+body {
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+
+/* Контейнер навигации */
+.menu {
+  display: flex;            /* Делаем элементы горизонтальными */
+  list-style: none;         /* Убираем маркеры списка */
+  background-color: #333;   /* Темный фон меню */
+  border-radius: 5px;
+  overflow: hidden;
+  max-width: fit-content;
+}
+
+/* Элементы списка */
+.menu li {
+  border-right: 1px solid #444; /* Разделитель */
+}
+
+.menu li:last-child {
+  border-right: none;
+}
+
+/* Ссылки */
+.menu a {
+  display: block;           /* Вся область элемента кликабельна */
+  padding: 15px 25px;       /* Внутренние отступы */
+  color: #ffffff;           /* Белый текст */
+  text-decoration: none;    /* Убираем подчеркивание */
+  font-size: 16px;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавность */
+}
+
+/* Hover-эффект */
+.menu a:hover {
+  background-color: #ff6600; /* Оранжевый фон при наведении */
+  color: #fff;               /* Цвет текста (можно оставить белым) */
+}
