@@ -15,6 +15,8 @@
     <input type="number" id="taskNumber" placeholder="Номер задачи" min="1">
     <button onclick="deleteTask()">Удалить</button>
 
+    <button onclick="toggleTheme()">сменить тему</button>
+
     <script>
         function addTask(){
             const input = document.getElementById("taskinput");
@@ -35,6 +37,18 @@
             }
             else{
                 alert("Задачи с таким номером нету")
+            }
+        }
+        let darkTheme = false;
+        function toggleTheme(){
+            darkTheme = !darkTheme;
+            if(darkTheme){
+                document.body.style.backgroundColor="black";
+                document.body.style.color="white";
+            }
+            else{
+                document.body.style.backgroundColor="white";
+                document.body.style.color="black";
             }
         }
     </script>
