@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniTodo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>MiniTodo</h1>
+      <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+    </header>
+
+    <div id="status-area" aria-live="polite" role="status"></div>
+
+    <form id="task-form" aria-label="Форма добавления задачи">
+      <input type="text" id="task-input" placeholder="Что нужно сделать?" aria-label="Заголовок задачи" autocomplete="off">
+      <button type="submit" id="add-btn">Добавить</button>
+      <div id="form-error" class="form-error" role="alert"></div>
+    </form>
+
+    <div class="sort-controls" role="group" aria-label="Сортировка задач">
+      <button id="sort-new" class="sort-btn active" aria-pressed="true">Новые сверху</button>
+      <button id="sort-old" class="sort-btn" aria-pressed="false">Старые сверху</button>
+    </div>
+
+    <div id="task-counter" class="counter"></div>
+    <ul id="task-list" role="list" aria-label="Список задач"></ul>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
