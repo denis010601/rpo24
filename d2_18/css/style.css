@@ -1,85 +1,267 @@
+/* =========================
+   Цветовая схема
+   ========================= */
+
+:root {
+    /* Фон */
+    --bg-main: #f3f5f9;
+    --bg-container: #ffffff;
+    --bg-item: #ffffff;
+    --bg-input: #ffffff;
+
+    /* Текст */
+    --text-main: #252a34;
+    --text-secondary: #777f8c;
+    --text-muted: #a0a6b0;
+
+    /* Границы */
+    --border-color: #e0e4eb;
+
+    /* Основные кнопки */
+    --btn-bg: #4a90e2;
+    --btn-hover: #357abd;
+    --btn-text: #ffffff;
+
+    /* Удаление */
+    --delete-bg: #e74c3c;
+    --delete-hover: #c0392b;
+
+    /* Ошибки */
+    --error-color: #e74c3c;
+
+    /* Дополнительные параметры */
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 5px 16px rgba(0, 0, 0, 0.10);
+    --radius: 10px;
+}
+
+/* =========================
+   Тёмная тема
+   ========================= */
+
+[data-theme="dark"] {
+    --bg-main: #171a21;
+    --bg-container: #20242e;
+    --bg-item: #292e39;
+    --bg-input: #20242e;
+
+    --text-main: #e6e9ef;
+    --text-secondary: #a0a8b7;
+    --text-muted: #737d8d;
+
+    --border-color: #3a4150;
+
+    --btn-bg: #397bc2;
+    --btn-hover: #2865a5;
+    --btn-text: #ffffff;
+
+    --delete-bg: #d94b4b;
+    --delete-hover: #b93636;
+
+    --error-color: #ff6868;
+
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.20);
+    --shadow-hover: 0 5px 16px rgba(0, 0, 0, 0.30);
+}
+
+/* =========================
+   Общие стили
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: #f5f5f5;
-    color: #222;
+    background: var(--bg-main);
+    color: var(--text-main);
+    transition: background 0.3s, color 0.3s;
 }
 
 .container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    background: var(--bg-container);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: background 0.3s, box-shadow 0.3s;
 }
 
-h1 { text-align: center; }
+h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--text-main);
+}
+
+/* =========================
+   Форма добавления
+   ========================= */
 
 form {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 input {
     flex: 1;
-    padding: 10px;
+    min-width: 0;
+    padding: 12px 14px;
     font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    color: var(--text-main);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+input:focus {
+    border-color: var(--btn-bg);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+/* =========================
+   Кнопка добавления
+   ========================= */
 
 button {
-    padding: 10px 20px;
-    font-size: 16px;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 600;
     border: none;
-    border-radius: 6px;
-    background: #4a90e2;
-    color: white;
+    border-radius: var(--radius);
+    background: var(--btn-bg);
+    color: var(--btn-text);
     cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
 }
 
-button:hover { background: #357abd; }
+button:hover {
+    background: var(--btn-hover);
+}
 
-ul { list-style: none; padding: 0; margin: 0; }
+button:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   Список задач
+   ========================= */
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
 li {
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: white;
-    padding: 10px 15px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    gap: 12px;
+    background: var(--bg-item);
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: background 0.3s, box-shadow 0.2s;
 }
+
+li:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.task-title {
+    flex: 1;
+    overflow-wrap: anywhere;
+    color: var(--text-main);
+    transition: color 0.2s;
+}
+
+.task-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* Выполненная задача */
 
 li.done .task-title {
     text-decoration: line-through;
-    color: #999;
+    color: var(--text-muted);
 }
 
-.task-title { flex: 1; }
-.task-date { font-size: 12px; color: #888; }
+/* =========================
+   Кнопка удаления
+   ========================= */
 
 .del {
-    background: #e74c3c;
+    flex-shrink: 0;
+    background: var(--delete-bg);
     color: white;
     border: none;
-    padding: 5px 10px;
-    border-radius: 5px;
+    padding: 7px 12px;
+    border-radius: 7px;
     cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+.del:hover {
+    background: var(--delete-hover);
 }
 
-.del:hover { background: #c0392b; }
+.del:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   Сообщения
+   ========================= */
 
 .error {
-    color: #e74c3c;
+    color: var(--error-color);
     font-size: 14px;
-    margin-top: 5px;
+    margin-top: 7px;
 }
 
 .empty {
     text-align: center;
-    color: #888;
-    padding: 20px;
+    color: var(--text-secondary);
+    padding: 25px;
+}
+
+/* =========================
+   Адаптация под телефон
+   ========================= */
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    form {
+        gap: 7px;
+    }
+
+    button {
+        padding: 10px 13px;
+    }
+
+    li {
+        flex-wrap: wrap;
+    }
+
+    .task-date {
+        margin-left: auto;
+    }
 }
