@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+
+    <link rel="stylesheet" href="/static/style.css"></head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Мои задачи</h1>
+
+        <div class="add-task">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Введите задачу"
+            >
+
+            <button onclick="addTask()">Добавить</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        // Загрузка задач
+        async function loadTasks() {
+
+            const response = await fetch("/api/tasks");
+            const tasks = await response.json();
+
+            const list = document.getElementById("taskList");
+
+            list.innerHTML = "";
+
+            tasks.forEach(task => {
+
+                const li = document.createElement("li");
+
+                if (task.done) {
+                    li.classList.add("completed");
+                }
+
+                const checkbox = document.createElement("input");
+
+                checkbox.type = "checkbox";
+                checkbox.checked = Boolean(task.done);
+
+                checkbox.addEventListener("change", () => {
+                    updateTask(task.id, checkbox.checked, li);
+                });
+
+                const title = document.createElement("span");
+
+                title.textContent = task.title;
+
+                li.appendChild(checkbox);
+                li.appendChild(title);
+
+                list.appendChild(li);
+
+            });
+        }
+
+
+        // Обновление статуса задачи
+        async function updateTask(id, done, li) {
+
+            const checkbox = li.querySelector("input");
+
+            checkbox.disabled = true;
+
+            try {
+
+                const response = await fetch(`/api/tasks/${id}`, {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        Done: done
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Ошибка обновления задачи");
+                }
+
+                // Изменяем внешний вид
+                li.classList.toggle("completed", done);
+
+            }
+            catch (error) {
+
+                alert(error.message);
+
+                // Возвращаем предыдущее значение
+                checkbox.checked = !done;
+
+            }
+            finally {
+                checkbox.disabled = false;
+            }
+        }
+
+
+        // Добавление задачи
+        async function addTask() {
+
+            const input = document.getElementById("taskInput");
+
+            const title = input.value.trim();
+
+            if (!title) return;
+
+            const response = await fetch(
+                `/api/tasks?title=${encodeURIComponent(title)}`,
+                {
+                    method: "POST"
+                }
+            );
+
+            if (response.ok) {
+
+                input.value = "";
+
+                loadTasks();
+
+            }
+        }
+
+
+        // Первоначальная загрузка
+        loadTasks();
+
+    </script>
+
+</body></html>
